@@ -21,8 +21,7 @@ libpantheon_wayland = library(
     vala_vapi: pkg_config_name + '.vapi',
     vala_gir: pantheon_wayland_gir,
 
-    # Oculus Desktop: pinned so the soname (libpantheon-wayland.so.1) does not follow the project version
-    version: '1.1.0',
+    version: meson.project_version(),
     install: true,
     install_dir: [true, include_dir, true, true],
 )
