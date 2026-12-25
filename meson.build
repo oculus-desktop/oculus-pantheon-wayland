@@ -29,3 +29,4 @@ libpantheon_wayland_private_deps = [
 
 subdir('protocol')
 subdir('src')
+subdir('tests')
