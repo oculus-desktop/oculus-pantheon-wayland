@@ -19,21 +19,32 @@ static void all_requests_refused (ShellWindow window) {
     refused (window, "monitor label", (w) => w.make_monitor_label (0));
 }
 
-static void before_connecting () {
-    var window = new ShellWindow ();
-    window.present ();
-    all_requests_refused (window);
-    window.destroy ();
-}
+// A window on screen for each case
+private class Fixture {
+    public ShellWindow? window;
 
-static void connecting_without_the_shell () {
-    var window = new ShellWindow ();
-    window.present ();
-    // Returns quietly, and leaves nothing behind for later requests to use
-    window.connect_to_shell ();
-    assert_null (window.get_data<void*> ("-pantheon-wayland-extended-behavior"));
-    all_requests_refused (window);
-    window.destroy ();
+    public void set_up () {
+        window = new ShellWindow ();
+        window.present ();
+    }
+
+    public void tear_down () {
+        if (window != null) {
+            window.destroy ();
+            window = null;
+        }
+    }
+
+    public void before_connecting () {
+        all_requests_refused (window);
+    }
+
+    public void connecting_without_the_shell () {
+        // Returns quietly, and leaves nothing behind for later requests to use
+        window.connect_to_shell ();
+        assert_null (window.get_data<void*> ("-pantheon-wayland-extended-behavior"));
+        all_requests_refused (window);
+    }
 }
 
 public static int main (string[] args) {
@@ -45,7 +56,13 @@ public static int main (string[] args) {
 
     Test.init (ref args);
     Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
-    Test.add_func ("/extended-behavior/before-connecting", before_connecting);
-    Test.add_func ("/extended-behavior/no-shell", connecting_without_the_shell);
+
+    var fixture = new Fixture ();
+    var suite = new TestSuite ("extended-behavior");
+    suite.add (new TestCase ("before-connecting", fixture.set_up,
+                             (TestFixtureFunc) fixture.before_connecting, fixture.tear_down));
+    suite.add (new TestCase ("no-shell", fixture.set_up,
+                             (TestFixtureFunc) fixture.connecting_without_the_shell, fixture.tear_down));
+    TestSuite.get_root ().add_suite ((owned) suite);
     return Test.run ();
 }
