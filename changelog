@@ -1,0 +1,21 @@
+* Sat Dec 19 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 9.0.0-1
+- Upstream 9.0.0: the library soname is now libpantheon-wayland.so.9
+
+* Wed Dec 16 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 1.1.0-6
+- Move headers, bindings and pkg-config file into a -devel package
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 1.1.0-5
+- Ship the upstream license text with the package
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 1.1.0-4
+- AppStream metadata: serve screenshots from the Oculus repository and drop upstream issue links from release notes
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 1.1.0-3
+- AppStream metadata: developer is the Oculus Desktop Project, crediting upstream work by elementary, Inc.
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 1.1.0-2
+- AppStream metadata: drop elementary.io donation/translate/contact links; point homepage, help and bug tracker at Oculus Desktop
+
+* Thu Dec 03 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 1.1.0-1
+- Initial package from tag 1.1.0
+
